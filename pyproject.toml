@@ -1,0 +1,9 @@
+[project]
+name = "kitaoka"
+version = "0.1.0"
+description = "Implementation of the lung branching model by Kitaoka et al., 1999 in C++"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyvista>=0.46.4",
+]
