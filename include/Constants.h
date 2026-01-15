@@ -48,22 +48,10 @@ constexpr double DISTANCE_TO_LENGTH_RATIO_MAX = 6.0;
 // Rotation angle between successive bifurcations (paper: 90 degrees)
 constexpr double ROTATION_ANGLE_DEG = 90.0;
 
-// Volume-dividing ratio threshold (paper: 0.05)
+// Core parameters only
 constexpr double VOLUME_DIVIDING_THRESHOLD = 0.05;
-
-// Flow threshold for terminal branches (paper: 0.00006 normalized)
 constexpr double FLOW_THRESHOLD = 0.00006;
-
-// Angle difference threshold for supplementary rule 4a (10 degrees)
-constexpr double ANGLE_DIFFERENCE_THRESHOLD_DEG = 10.0;
-
-// Diameter reduction factors (asymmetric branching) - derived from Murray's law
-constexpr double MAJOR_DIAMETER_RATIO = 0.85;  // d_major / d_parent
-constexpr double MINOR_DIAMETER_RATIO = 0.65;  // d_minor / d_parent
-
-// Volume filling parameters
-constexpr double HOMOTHETY_RATIO = 0.85;       // Volume reduction per generation
-constexpr double DEFAULT_FLOW_DIVIDING_RATIO = 0.4; // r: ratio of smaller flow to parent (0 < r ≤ 0.5)
+constexpr double DEFAULT_FLOW_DIVIDING_RATIO = 0.4;
 
 // Acinar parameters
 constexpr double ACINAR_VOLUME = 0.2;          // cm³ (approximate)

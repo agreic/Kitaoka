@@ -92,58 +92,19 @@ public:
         return stats_;
     }
 
-    // Tree traversal
+    // Simplified tree operations
     void traversePreOrder(const std::function<void(BranchPtr)>& visitor) {
         if (root_) traversePreOrderImpl(root_, visitor);
     }
 
-    void traversePostOrder(const std::function<void(BranchPtr)>& visitor) {
-        if (root_) traversePostOrderImpl(root_, visitor);
-    }
-
-    void traverseBreadthFirst(const std::function<void(BranchPtr)>& visitor) {
-        if (!root_) return;
-        
-        std::queue<BranchPtr> queue;
-        queue.push(root_);
-        
-        while (!queue.empty()) {
-            BranchPtr current = queue.front();
-            queue.pop();
-            
-            visitor(current);
-            
-            if (current->majorChild) queue.push(current->majorChild);
-            if (current->minorChild) queue.push(current->minorChild);
-        }
-    }
-
-    // Find branches by criteria
+    // Find branches by criteria (kept for compatibility)
     [[nodiscard]] std::vector<BranchPtr> findBranches(
         const std::function<bool(const BranchPtr&)>& predicate) const {
-        
         std::vector<BranchPtr> result;
         for (const auto& branch : allBranches_) {
-            if (predicate(branch)) {
-                result.push_back(branch);
-            }
+            if (predicate(branch)) result.push_back(branch);
         }
         return result;
-    }
-
-    // Get path from root to a branch
-    [[nodiscard]] std::vector<BranchPtr> getPathToRoot(const BranchPtr& branch) const {
-        std::vector<BranchPtr> path;
-        BranchPtr current = branch;
-        
-        while (current) {
-            path.push_back(current);
-            auto parent = current->parent.lock();
-            current = parent;
-        }
-        
-        std::reverse(path.begin(), path.end());
-        return path;
     }
 
     // Bounding box of entire tree

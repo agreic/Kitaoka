@@ -6,6 +6,7 @@
  */
 
 #include "TestFramework.h"
+#include <iostream>
 
 // Include all test files
 #include "test_vector3d.cpp"
@@ -13,6 +14,8 @@
 #include "test_branch.cpp"
 #include "test_lung_volume.cpp"
 #include "test_kitaoka_generator.cpp"
+#include "test_volume_grid.cpp"
+#include "test_rule_system.cpp"
 
 int main(int /*argc*/, char** /*argv*/) {
     std::cout << "\n";

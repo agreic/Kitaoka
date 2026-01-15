@@ -135,6 +135,9 @@ public:
         addBifurcationTasks(taskQueue, trachea, 1.0, initialRegion, initialPlaneNormal);
 
         while (!taskQueue.empty() && !cancelled_) {
+            // Simplified memory management
+            if (checkMemoryLimits(taskQueue)) break;
+
             BranchTask task = taskQueue.top();
             taskQueue.pop();
 
@@ -183,6 +186,31 @@ public:
     }
 
 private:
+    // Simplified memory management
+    bool checkMemoryLimits(std::priority_queue<BranchTask>& queue) {
+        constexpr size_t MAX_BRANCHES = 50000;
+        constexpr size_t QUEUE_LIMIT = MAX_BRANCHES / 2;
+        
+        if (branchesGenerated_ >= MAX_BRANCHES) {
+            std::cout << "Memory limit reached: Stopping at " << branchesGenerated_ 
+                      << " branches to prevent system crash\n";
+            cancelled_ = true;
+            return true;
+        }
+        
+        if (queue.size() > MAX_BRANCHES) {
+            std::cout << "Queue overflow: performing cleanup\n";
+            std::priority_queue<BranchTask> newQueue;
+            for (size_t i = 0; i < QUEUE_LIMIT && !queue.empty(); ++i) {
+                newQueue.push(queue.top());
+                queue.pop();
+            }
+            queue.swap(newQueue);
+        }
+        
+        return false;
+    }
+
     bool shouldContinueBranching(const BranchTask& task) const {
         if (task.flowRate < params_.flowThreshold) return false;
         if (task.generation > params_.maxGeneration) return false;

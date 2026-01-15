@@ -13,6 +13,7 @@
 
 #include "Constants.h"
 #include <cmath>
+#include <algorithm>
 
 namespace Kitaoka {
 
@@ -112,7 +113,7 @@ struct KitaokaParameters {
     bool enableRule8a = true;
     
     /// Angle difference threshold for rule 4a (degrees, paper: 10°)
-    double angleDifferenceThreshold = Constants::toRadians(Constants::Airway::ANGLE_DIFFERENCE_THRESHOLD_DEG);
+    double angleDifferenceThreshold = 10.0 * Constants::DEG_TO_RAD;  // 10 degrees in radians
 
     // ==================== Collision Detection ====================
     
@@ -197,9 +198,14 @@ struct KitaokaParameters {
     
     /// High resolution (more branches, slower)
     static KitaokaParameters highResolution() {
+        return custom(0.02, 28);  // min diameter, max generation
+    }
+
+    /// Simple custom configuration
+    static KitaokaParameters custom(double minDiameter, int maxGeneration) {
         KitaokaParameters params;
-        params.minimumDiameter = 0.02;
-        params.maxGeneration = 28;
+        params.minimumDiameter = minDiameter;
+        params.maxGeneration = maxGeneration;
         params.validate();
         return params;
     }

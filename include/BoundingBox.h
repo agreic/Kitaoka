@@ -50,6 +50,11 @@ public:
         return max_ - min_;
     }
 
+    // Size (alias for dimensions)
+    [[nodiscard]] Vector3D size() const noexcept {
+        return dimensions();
+    }
+
     // Volume
     [[nodiscard]] double volume() const noexcept {
         Vector3D dim = dimensions();
